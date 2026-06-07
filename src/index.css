@@ -1,1 +1,194 @@
 @import "tailwindcss";
+
+:root {
+  font-family:
+    "Hiragino Sans", "Yu Gothic", "YuGothic", "Noto Sans JP", Arial,
+    sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.biim-root {
+  background: #101216;
+  color: #f7f3e8;
+  padding: 24px;
+}
+
+.biim-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 312px;
+  gap: 12px;
+  height: 528px;
+  background: transparent;
+  padding: 0;
+}
+
+.biim-game {
+  min-width: 0;
+  border: 3px solid #0b0c0f;
+  background: #05070a;
+  padding: 10px;
+}
+
+.biim-game-screen {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    #1e2f31;
+  background-size: 36px 36px;
+}
+
+.biim-game-card {
+  position: relative;
+  width: 86%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 3px solid #f7f3e8;
+  background:
+    radial-gradient(circle at 70% 24%, #f2c14e 0 7%, transparent 8%),
+    linear-gradient(165deg, #477d5a 0 32%, #243d33 33% 58%, #182235 59%);
+}
+
+.biim-reticle {
+  position: absolute;
+  right: 16%;
+  top: 30%;
+  width: 82px;
+  aspect-ratio: 1;
+  border: 4px solid #f7f3e8;
+  border-radius: 50%;
+}
+
+.biim-reticle::before,
+.biim-reticle::after {
+  content: "";
+  position: absolute;
+  background: #f7f3e8;
+}
+
+.biim-reticle::before {
+  top: 36px;
+  left: -18px;
+  width: 112px;
+  height: 4px;
+}
+
+.biim-reticle::after {
+  top: -18px;
+  left: 36px;
+  width: 4px;
+  height: 112px;
+}
+
+.biim-track {
+  position: absolute;
+  right: 28px;
+  bottom: 28px;
+  left: 28px;
+  height: 18px;
+  border: 2px solid #f7f3e8;
+  background: #0e1016;
+}
+
+.biim-runner {
+  position: absolute;
+  top: -15px;
+  width: 26px;
+  height: 44px;
+  border: 3px solid #11151c;
+  background: #f25f5c;
+}
+
+.biim-side {
+  display: grid;
+  grid-template-rows: 96px minmax(0, 1fr);
+  gap: 10px;
+}
+
+.biim-timer,
+.biim-panel {
+  border: 3px solid #f7f3e8;
+  background: #05070a;
+  color: #f7f3e8;
+}
+
+.biim-timer {
+  display: grid;
+  align-content: center;
+  padding: 10px 14px;
+}
+
+.biim-panel {
+  padding: 14px;
+}
+
+.biim-caption {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr);
+  gap: 12px;
+  height: 140px;
+  background: transparent;
+  padding: 12px 0 0;
+}
+
+.biim-icon-space {
+  align-self: end;
+  height: 116px;
+}
+
+.biim-caption-text {
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: 6px;
+  height: 100%;
+  min-width: 0;
+  border: 3px solid #f7f3e8;
+  background: #05070a;
+  padding: 0 22px;
+}
+
+.biim-caption-text::before,
+.biim-caption-text::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform: translateY(-50%);
+}
+
+.biim-caption-text::before {
+  left: -28px;
+  border-top: 18px solid transparent;
+  border-right: 28px solid #f7f3e8;
+  border-bottom: 18px solid transparent;
+}
+
+.biim-caption-text::after {
+  left: -22px;
+  border-top: 14px solid transparent;
+  border-right: 23px solid #05070a;
+  border-bottom: 14px solid transparent;
+}
+
+.biim-caption p {
+  margin: 0;
+  color: #05070a;
+  font-size: 27px;
+  font-weight: 900;
+  line-height: 1.25;
+  -webkit-text-stroke: 5px #f7f3e8;
+  paint-order: stroke fill;
+  text-shadow:
+    2px 2px 0 #f7f3e8,
+    -2px -2px 0 #f7f3e8,
+    2px -2px 0 #f7f3e8,
+    -2px 2px 0 #f7f3e8;
+}

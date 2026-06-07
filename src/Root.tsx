@@ -1,14 +1,14 @@
 import "./index.css";
 import { Composition } from "remotion";
-import { MyComposition } from "./Composition";
+import { BiimTemplate } from "./Composition";
 
-export const RemotionRoot: React.FC = () => {
+export const RemotionRoot = () => {
   return (
     <>
       <Composition
-        id="MyComp"
-        component={MyComposition}
-        durationInFrames={60}
+        id="BiimTemplate"
+        component={BiimTemplate}
+        durationInFrames={180}
         fps={30}
         width={1280}
         height={720}

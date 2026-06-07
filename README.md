@@ -1,54 +1,91 @@
-# Remotion video
+# remotion-biim-system
 
-<p align="center">
-  <a href="https://github.com/remotion-dev/logo">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-dark.apng">
-      <img alt="Animated Remotion Logo" src="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-light.gif">
-    </picture>
-  </a>
-</p>
-
-Welcome to your Remotion project!
+Remotion で BIIM システム風の解説動画を作るためのテンプレートです。
 
 ## Commands
 
-**Install Dependencies**
-
 ```console
-npm i
+pnpm install
+pnpm dev
+pnpm lint
+pnpm remotion render BiimTemplate out/biim-template.mp4
 ```
 
-**Start Preview**
+## Edit points
 
-```console
-npm run dev
+- Composition: `src/Composition.tsx`
+- Layout registration: `src/Root.tsx`
+- Visual style: `src/index.css`
+
+## Layout
+
+- 左上: 16:9 の映像エリア
+- 右上: タイマーや区間表を自分で入れるための空白枠
+- 左下: アイコン用の空白スペース
+- 右下: 字幕用の黒背景・白枠の吹き出し
+
+## How to use
+
+### 1. 映像を入れる
+
+`src/Composition.tsx` の `.biim-game-card` の中身を Remotion の `<Video>` などに置き換えます。
+
+```tsx
+import { staticFile, Video } from "remotion";
+
+<Video
+  src={staticFile("gameplay.mp4")}
+  className="biim-video"
+/>
 ```
 
-**Render video**
+CSS 側に以下を追加すると、16:9 の映像エリア内に収まります。
 
-```console
-npx remotion render
+```css
+.biim-video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
 ```
 
-**Upgrade Remotion**
+映像を枠いっぱいに切り抜きたい場合は `object-fit: cover;` に変更してください。
 
-```console
-npx remotion upgrade
+### 2. 右上の枠を使う
+
+`src/Composition.tsx` の以下の空要素に、自分でタイマーや区間表を入れます。
+
+```tsx
+<div className="biim-timer" />
+<div className="biim-panel" />
 ```
 
-## Docs
+### 3. 左下のアイコンを入れる
 
-Get started with Remotion by reading the [fundamentals page](https://www.remotion.dev/docs/the-fundamentals).
+左下は枠なしの空白スペースです。必要なら `biim-icon-space` の中に画像を入れます。
 
-## Help
+```tsx
+import { Img, staticFile } from "remotion";
 
-We provide help on our [Discord server](https://discord.gg/6VzzNDwUwV).
+<div className="biim-icon-space">
+  <Img src={staticFile("icon.png")} className="biim-icon-image" />
+</div>
+```
 
-## Issues
+### 4. 字幕を入れる
 
-Found an issue with Remotion? [File an issue here](https://github.com/remotion-dev/remotion/issues/new).
+`BiimTemplate` の `commentary` prop に文字列配列を渡すと、右下の字幕枠に表示されます。
 
-## License
-
-Note that for some entities a company license is needed. [Read the terms here](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md).
+```tsx
+<Composition
+  id="BiimTemplate"
+  component={BiimTemplate}
+  durationInFrames={180}
+  fps={30}
+  width={1280}
+  height={720}
+  defaultProps={{
+    commentary: ["ここに解説文を入れます。"],
+  }}
+/>
+```
